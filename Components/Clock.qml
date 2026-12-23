@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import "../Themes"
-import "../Popups" as Popups
+import "../Popups/Calendar" as CalendarPopup 
 
 Text {
     id: root
@@ -33,7 +33,7 @@ Text {
         }
     }
 
-    Popups.Calendar {
+    CalendarPopup.Calendar {
         id: calendarPopup
 
         target: root

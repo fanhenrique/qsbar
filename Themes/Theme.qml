@@ -146,42 +146,47 @@ QtObject {
     readonly property QtObject calendar: QtObject {
         
         // Positions
-        readonly property int monthSpacing: 8
-        readonly property int weekOfYearSpacing: 8
+        readonly property int monthSpacing: 20
+        readonly property int weekOfYearSpacing: 0
         readonly property int cellSpacing: 2
         readonly property int cellSize: 38
+        readonly property int cellRadius: 4
 
         // Font
         readonly property string fontFamily: "monospace"
 
         // Month
+        readonly property string monthFontFamily: fontFamily
         readonly property int monthFontSize: 24
         readonly property bool monthFontBold: true
         readonly property color monthTextColor: root.textColor
 
-        // Week
-        readonly property int weekDayFontSize: 14
-        readonly property bool weekDayFontBold: true
-        readonly property color weekDayTextColor: root.textColor
-        // readonly property color weekdayTextColor: "#ebcb8b"
-        readonly property color weekDayCellColor: "#3b3b3b"
+        // Days of the week
+        readonly property string dayOfWeekFontFamily: fontFamily
+        readonly property int dayOfWeekFontSize: 14
+        readonly property bool dayOfWeekFontBold: true
+        readonly property color dayOfWeekTextColor: '#ecdb7c'
+        readonly property color dayOfWeekCellColor: "#3b3b3b"
 
-        // Week of year
-        readonly property bool showWeekOfYear: true
-        readonly property color weekOfYearCellColor: "#17394a"
+        // Week of the year
+        readonly property bool weekOfYearShow: true
+        readonly property string weekOfYearFontFamily: fontFamily
+        readonly property int  weekOfYearFontSize: 14
+        readonly property bool weekOfYearFontBold: true
         readonly property color weekOfYearTextColor: "#7cc7ec"
-
+        readonly property color weekOfYearCellColor: "#17394a"
+        
         // Days
-        readonly property int dayFontSize: 14
-        readonly property bool dayFontBold: false
-        readonly property color dayTextColor: root.textColor
-        readonly property color dayCellColor: "#2e2e2e"
+        readonly property string dayFontFamily: fontFamily
+        readonly property int daysFontSize: 14
+        readonly property bool daysFontBold: false
+        readonly property color daysTextColor: root.textColor
+        readonly property color daysCellColor: "#2e2e2e"
 
         // Today (inherits dayFontSize from Days)
         readonly property bool todayFontBold: true
         readonly property color todayTextColor: "#000000"
-        readonly property color todayColor: root.primary
-        readonly property int todayRadius: 4
+        readonly property color todayCellColor: root.primary
     }
 
 
