@@ -146,6 +146,7 @@ QtObject {
     readonly property QtObject calendar: QtObject {
         
         // Positions
+        readonly property int padding: 4
         readonly property int monthSpacing: 8
         readonly property int weekOfYearSpacing: 4
         readonly property int cellSpacing: 2

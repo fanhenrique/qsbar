@@ -4,6 +4,7 @@ import "../../Themes"
 
 Popup {
     id: root
+    padding: Theme.calendar.padding
 
     implicitHeight: content.implicitHeight + contentMargin * 2
     implicitWidth: calendarWidth + contentMargin * 2
