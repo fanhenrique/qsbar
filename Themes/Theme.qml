@@ -189,6 +189,21 @@ QtObject {
         readonly property color todayCellColor: root.primary
     }
 
+    //Memory
+    readonly property QtObject memory: QtObject {
+
+        // Font
+        readonly property color textColor: root.textColor
+        readonly property int fontSize: root.fontSize
+        readonly property bool fontBold: true
+
+        // Positions
+        readonly property int spacing: 4
+
+        // Interval (milliseconds)
+        readonly property int interval: 5000
+    }
+
 
     // Volume
     readonly property QtObject volume: QtObject {

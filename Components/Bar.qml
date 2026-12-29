@@ -84,13 +84,23 @@ PanelWindow {
         text: modelData.name
 
         anchors {
-            right: volume.left
+            right: memory.left
             rightMargin: 8
             verticalCenter: parent.verticalCenter
         }
 
         color: Theme.textColor
         font.pixelSize: Theme.fontSize
+    }
+
+    Memory {
+        id: memory
+
+        anchors {
+            right: volume.left
+            rightMargin: 8
+            verticalCenter: parent.verticalCenter
+        }
     }
 
     Volume {
