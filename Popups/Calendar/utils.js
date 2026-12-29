@@ -28,5 +28,6 @@ function weekDate(year, month, row) {
 }
 
 function monthOfYear(year, month) {
-    return new Date(year, month, 1).toLocaleDateString(Qt.locale(), "MMMM yyyy")
+    const text = new Date(year, month, 1).toLocaleDateString(Qt.locale(), "MMMM yyyy")
+    return text.charAt(0).toUpperCase() + text.slice(1)
 }
