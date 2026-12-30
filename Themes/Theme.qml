@@ -202,7 +202,12 @@ QtObject {
         readonly property int spacing: 4
 
         // Popup
-        readonly property int popupPadding: 8
+        readonly property int popupPadding: 10
+        readonly property int popupWidth: 320
+        readonly property int popupSpacing: 8
+        readonly property int popupLabelWidth: 56
+        readonly property int popupPercentWidth: 64
+        readonly property int popupFontSize: Theme.fontSizeLarge
 
         // Interval (milliseconds)
         readonly property int interval: 5000

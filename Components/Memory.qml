@@ -9,8 +9,12 @@ Item {
 
     property string memoryScript: Quickshell.shellDir + "/scripts/memory.sh"
 
-    property string memory: ""
-    property string swap: ""
+    property string memoryPercent: ""
+    property string memUsed: ""
+    property string memTotal: ""
+    property string swapPercent: ""
+    property string swapUsed: ""
+    property string swapTotal: ""
 
     implicitWidth: labelText.implicitWidth + Theme.memory.spacing + memoryText.implicitWidth
     implicitHeight: Math.max(labelText.implicitHeight, memoryText.implicitHeight)
@@ -18,11 +22,6 @@ Item {
     function updateMemory() {
         if (!updateMemoryProcess.running)
             updateMemoryProcess.running = true
-    }
-
-    function updateSwap() {
-        if (!updateSwapProcess.running)
-            updateSwapProcess.running = true
     }
 
     Row {
@@ -43,7 +42,7 @@ Item {
         Text {
             id: memoryText
 
-            text: root.memory ? root.memory + "%" : ""
+            text: root.memoryPercent ? root.memoryPercent + "%" : ""
             font.pixelSize: Theme.memory.fontSize
             font.bold: Theme.memory.fontBold
             color: Theme.memory.textColor
@@ -62,20 +61,22 @@ Item {
     Process {
         id: updateMemoryProcess
 
-        command: [root.memoryScript, "memory"]
+        command: [root.memoryScript, "status"]
 
         stdout: StdioCollector {
-            onStreamFinished: root.memory = this.text.trim()
-        }
-    }
+            onStreamFinished: {
+                const fields = this.text.trim().split("\t")
 
-    Process {
-        id: updateSwapProcess
+                if (fields.length < 6)
+                    return
 
-        command: [root.memoryScript, "swap"]
-
-        stdout: StdioCollector {
-            onStreamFinished: root.swap = this.text.trim()
+                root.memoryPercent = fields[0]
+                root.memUsed = fields[1]
+                root.memTotal = fields[2]
+                root.swapPercent = fields[3]
+                root.swapUsed = fields[4]
+                root.swapTotal = fields[5]
+            }
         }
     }
 
@@ -84,22 +85,20 @@ Item {
         repeat: true
         running: true
 
-        onTriggered: {
-            root.updateMemory()
-            root.updateSwap()
-        }
+        onTriggered: root.updateMemory()
     }
 
     Popups.Memory {
         id: memoryPopup
 
         target: root
-        memory: root.memory
-        swap: root.swap
+        memoryPercent: root.memoryPercent
+        memUsed: root.memUsed
+        memTotal: root.memTotal
+        swapPercent: root.swapPercent
+        swapUsed: root.swapUsed
+        swapTotal: root.swapTotal
     }
 
-    Component.onCompleted: {
-        root.updateMemory()
-        root.updateSwap()
-    }
+    Component.onCompleted: root.updateMemory()
 }
