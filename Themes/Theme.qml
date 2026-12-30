@@ -201,6 +201,9 @@ QtObject {
         // Positions
         readonly property int spacing: 4
 
+        // Popup
+        readonly property int popupPadding: 8
+
         // Interval (milliseconds)
         readonly property int interval: 5000
     }

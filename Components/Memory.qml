@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../Themes"
+import "../Popups" as Popups
 
 Item {
     id: root
@@ -9,6 +10,7 @@ Item {
     property string memoryScript: Quickshell.shellDir + "/scripts/memory.sh"
 
     property string memory: ""
+    property string swap: ""
 
     implicitWidth: labelText.implicitWidth + Theme.memory.spacing + memoryText.implicitWidth
     implicitHeight: Math.max(labelText.implicitHeight, memoryText.implicitHeight)
@@ -17,7 +19,12 @@ Item {
         if (!updateMemoryProcess.running)
             updateMemoryProcess.running = true
     }
-    
+
+    function updateSwap() {
+        if (!updateSwapProcess.running)
+            updateSwapProcess.running = true
+    }
+
     Row {
         spacing: Theme.memory.spacing
 
@@ -46,6 +53,12 @@ Item {
         }
     }
 
+    MouseArea {
+        anchors.fill: parent
+
+        onClicked: memoryPopup.toggle()
+    }
+
     Process {
         id: updateMemoryProcess
 
@@ -56,13 +69,37 @@ Item {
         }
     }
 
+    Process {
+        id: updateSwapProcess
+
+        command: [root.memoryScript, "swap"]
+
+        stdout: StdioCollector {
+            onStreamFinished: root.swap = this.text.trim()
+        }
+    }
+
     Timer {
         interval: Theme.memory.interval
         repeat: true
         running: true
 
-        onTriggered: root.updateMemory()
+        onTriggered: {
+            root.updateMemory()
+            root.updateSwap()
+        }
     }
 
-    Component.onCompleted: root.updateMemory()
+    Popups.Memory {
+        id: memoryPopup
+
+        target: root
+        memory: root.memory
+        swap: root.swap
+    }
+
+    Component.onCompleted: {
+        root.updateMemory()
+        root.updateSwap()
+    }
 }
